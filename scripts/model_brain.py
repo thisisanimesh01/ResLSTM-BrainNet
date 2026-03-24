@@ -14,8 +14,7 @@ class ModelBrain(nn.Module):
         self.fc_reduce = nn.Linear(2048, 512)
 
         # LSTM expects input size = 512
-        self.lstm = nn.LSTM(input_size=512, hidden_size=lstm_hidden_size,
-                            num_layers=lstm_num_layers, batch_first=True)
+        self.lstm = nn.LSTM(input_size=512, hidden_size=lstm_hidden_size,num_layers=lstm_num_layers, batch_first=True)
 
         # Final classifier
         self.classifier = nn.Linear(lstm_hidden_size, num_classes)

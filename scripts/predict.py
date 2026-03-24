@@ -1,5 +1,3 @@
-# 📁 scripts/predict.py
-
 import torch
 from torchvision import transforms
 from PIL import Image
@@ -13,7 +11,7 @@ transform = transforms.Compose([
 
 def predict_image(image_path):
     model = ModelBrain()
-    model.load_state_dict(torch.load("/Users/animesh/Desktop/python/BrainTumorDetection/models/model_brain.pth", map_location=torch.device('cpu')))
+    model.load_state_dict(torch.load("models/model_brain.pth", map_location=torch.device('cpu')))
     model.eval()
 
     image = Image.open(image_path).convert('RGB')

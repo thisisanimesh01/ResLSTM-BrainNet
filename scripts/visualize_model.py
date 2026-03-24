@@ -1,28 +1,31 @@
-# 📁 scripts/visualize_model.py
-
 import torch
-from torch.utils.tensorboard import SummaryWriter
 from model_brain import ModelBrain
+from torchview import draw_graph
 import os
 
 def generate_model_architecture():
+    # Initialize your model
     model = ModelBrain(num_classes=4)
-    model.eval()
 
-    # Create dummy input tensor (batch size 1, 3 channels, 224x224 image size)
-    dummy_input = torch.randn(1, 3, 224, 224)
-
-    # Output path
-    output_dir = '/Users/animesh/Desktop/python/BrainTumorDetection/results'
+    # Define the directory
+    output_dir = os.path.join(os.getcwd(), "results")
     os.makedirs(output_dir, exist_ok=True)
 
-    # TensorBoard writer
-    writer = SummaryWriter(log_dir=output_dir)
-    writer.add_graph(model, dummy_input)
-    writer.close()
+    # Generate the graph
+    # depth=2 keeps it high-level; increase to 3 or 4 to see inside sub-blocks
+    model_graph = draw_graph(
+        model,
+        input_size=(1, 3, 224, 224),
+        expand_nested=True,
+        depth=2,
+        device='cpu'
+    )
 
-    print(f"✅ Model graph saved to TensorBoard log at: {output_dir}")
-    print(f"👉 Run this in your terminal to view:\n   tensorboard --logdir={output_dir}")
+    # Save as 'model_arc.png'
+    output_path = os.path.join(output_dir, "model_arc")
+    model_graph.visual_graph.render(output_path, format="png", cleanup=True)
+
+    print(f"✅ Professional architecture saved at: {output_path}.png")
 
 if __name__ == "__main__":
     generate_model_architecture()
