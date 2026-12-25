@@ -1,11 +1,14 @@
 # Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-*.sqlite3
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
 
-# Virtual Environment
+# Virtual Environments
 venv/
 env/
 .venv/
@@ -19,25 +22,26 @@ env/
 # Logs
 *.log
 
-# Model weights (IMPORTANT)
+# Model weights (prevent committing large binaries)
 *.pth
 *.pt
+*.safetensors
 
-# Dataset (CONFIDENTIAL / LARGE)
-data/
-datasets/
+# Dataset (prevent committing new raw medical images)
+/data/
+/datasets/
+/dataset/
 
-# Results (optional - if large images)
+# Experiment & generated artifacts (local runs)
+artifacts/
 results/
-
-# TensorBoard logs
 runs/
+outputs/
 
-# Environment variables (VERY IMPORTANT)
+# Environment variables
 .env
 
-# VS Code
+# IDE
 .vscode/
-
-# System files
+.idea/
 *.swp
