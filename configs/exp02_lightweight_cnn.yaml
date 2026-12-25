@@ -1,0 +1,24 @@
+experiment_name: exp02_lightweight_cnn
+dataset_root: dataset
+splits_dir: artifacts/splits
+output_dir: artifacts/experiments/exp02_lightweight_cnn
+image_size: 224
+normalization: imagenet
+augmentation: mri_safe
+batch_size: 32
+grad_accum_steps: 1
+num_workers: 0
+epochs: 8
+frozen_epochs: 0
+lr: 0.001
+backbone_lr: 0.001
+weight_decay: 0.0001
+use_class_weights: true
+early_stopping_patience: 4
+seed: 42
+device: auto
+model:
+  model_type: lightweight_cnn
+  num_classes: 4
+  pretrained: false
+  dropout: 0.3
