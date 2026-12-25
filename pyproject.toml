@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reslstm-brainnet"
+version = "0.2.0"
+description = "Reproducible brain MRI classification research with ResNet50 and Spatial-Token LSTM"
+readme = "readme.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2.0",
+    "torchvision>=0.17.0",
+    "numpy>=1.26.0",
+    "pandas>=2.1.0",
+    "pillow>=10.0.0",
+    "scikit-learn>=1.4.0",
+    "matplotlib>=3.8.0",
+    "seaborn>=0.13.0",
+    "tqdm>=4.66.0",
+    "pyyaml>=6.0.1",
+    "scipy>=1.11.0",
+]
+
+[project.optional-dependencies]
+demo = [
+    "streamlit>=1.32.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+]
+
+[project.scripts]
+rbn-audit = "reslstm_brainnet.cli:audit_main"
+rbn-split = "reslstm_brainnet.cli:split_main"
+rbn-train = "reslstm_brainnet.cli:train_main"
+rbn-evaluate = "reslstm_brainnet.cli:evaluate_main"
+rbn-predict = "reslstm_brainnet.cli:predict_main"
+rbn-benchmark = "reslstm_brainnet.cli:benchmark_main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]

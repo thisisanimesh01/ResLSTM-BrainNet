@@ -1,0 +1,30 @@
+experiment_name: exp06_spatial_resbilstm
+dataset_root: dataset
+splits_dir: artifacts/splits
+output_dir: artifacts/experiments/exp06_spatial_resbilstm
+image_size: 224
+normalization: imagenet
+augmentation: mri_safe
+batch_size: 16
+grad_accum_steps: 1
+num_workers: 0
+epochs: 5
+frozen_epochs: 2
+lr: 0.0003
+backbone_lr: 0.00005
+weight_decay: 0.0001
+use_class_weights: true
+early_stopping_patience: 3
+seed: 42
+device: auto
+model:
+  model_type: spatial_resbilstm
+  num_classes: 4
+  pretrained: true
+  embed_dim: 256
+  lstm_hidden_size: 128
+  lstm_num_layers: 1
+  bidirectional: true
+  dropout: 0.3
+  pooling: mean
+  use_pos_embed: true

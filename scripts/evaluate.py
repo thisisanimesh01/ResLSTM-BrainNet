@@ -45,7 +45,10 @@ print(f"📌 Classes: {test_data.classes}")
 # =========================
 # DEVICE
 # =========================
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+device = torch.device(
+    "cuda" if torch.cuda.is_available()
+    else ("mps" if torch.backends.mps.is_available() else "cpu")
+)
 print(f"⚙️ Using device: {device}")
 
 # =========================
@@ -53,7 +56,7 @@ print(f"⚙️ Using device: {device}")
 # =========================
 print("🧠 Loading model...")
 model = ModelBrain().to(device)
-model.load_state_dict(torch.load(MODEL_PATH, map_location=device))
+model.load_state_dict(torch.load(MODEL_PATH, map_location=device, weights_only=True))
 model.eval()
 
 print("✅ Model loaded successfully!")
@@ -76,8 +79,10 @@ with torch.no_grad():
         y_pred.extend(preds.cpu().numpy())
         y_true.extend(labels.numpy())
 
-plot_confusion_matrix(y_true, y_pred, test_data.classes)
-plot_performance(y_true, y_pred, test_data.classes)
+cm = confusion_matrix(y_true, y_pred)
+report = classification_report(y_true, y_pred, target_names=test_data.classes, output_dict=True)
+plot_confusion_matrix(cm, test_data.classes)
+plot_performance(report, test_data.classes)
 
 # =========================
 # RESULTS

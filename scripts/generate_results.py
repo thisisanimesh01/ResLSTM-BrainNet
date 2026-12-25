@@ -40,13 +40,16 @@ classes = test_data.classes
 # =========================
 # DEVICE
 # =========================
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+device = torch.device(
+    "cuda" if torch.cuda.is_available()
+    else ("mps" if torch.backends.mps.is_available() else "cpu")
+)
 
 # =========================
 # LOAD MODEL
 # =========================
 model = ModelBrain().to(device)
-model.load_state_dict(torch.load(MODEL_PATH, map_location=device))
+model.load_state_dict(torch.load(MODEL_PATH, map_location=device, weights_only=True))
 model.eval()
 
 # =========================
@@ -153,7 +156,7 @@ def gradcam(model, image_tensor):
         gradients.append(grad_out[0])
 
     handle_f = target_layer.register_forward_hook(forward_hook)
-    handle_b = target_layer.register_backward_hook(backward_hook)
+    handle_b = target_layer.register_full_backward_hook(backward_hook)
 
     output = model(image_tensor)
     pred_class = output.argmax()
@@ -182,8 +185,8 @@ def gradcam(model, image_tensor):
 # Generate Grad-CAM
 cam = gradcam(model, input_tensor)
 
-# Resize properly
-cam_resized = cv2.resize(cam, (224, 224))
+# Resize properly to match original image dimensions
+cam_resized = cv2.resize(cam, (image.width, image.height))
 
 plt.imshow(image)
 plt.imshow(cam_resized, cmap='jet', alpha=0.5)

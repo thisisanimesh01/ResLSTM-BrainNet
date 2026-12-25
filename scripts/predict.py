@@ -6,12 +6,14 @@ from model_brain import ModelBrain
 transform = transforms.Compose([
     transforms.Resize((224, 224)),
     transforms.ToTensor(),
-    transforms.Normalize([0.5], [0.5])
+    transforms.Normalize([0.5, 0.5, 0.5], [0.5, 0.5, 0.5])
 ])
 
 def predict_image(image_path):
     model = ModelBrain()
-    model.load_state_dict(torch.load("models/model_brain.pth", map_location=torch.device('cpu')))
+    model.load_state_dict(
+        torch.load("models/model_brain.pth", map_location=torch.device('cpu'), weights_only=True)
+    )
     model.eval()
 
     image = Image.open(image_path).convert('RGB')
